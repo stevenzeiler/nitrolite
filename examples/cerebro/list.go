@@ -17,7 +17,7 @@ func (o *Operator) handleListChains() {
 
 	t := table.NewWriter()
 	t.SetOutputMirror(os.Stdout)
-	t.AppendHeader(table.Row{"ID", "Asset", "RPCs", "Last Used"})
+	t.AppendHeader(table.Row{"ID", "Name", "Asset", "RPCs", "Last Used"})
 	t.AppendSeparator()
 
 	for _, network := range o.config.Networks {
@@ -34,12 +34,13 @@ func (o *Operator) handleListChains() {
 		}
 
 		for _, asset := range network.Assets {
-			t.AppendRow(table.Row{network.ChainID, asset.Symbol, numRPCs, lastUsed.Format(time.RFC3339)})
+			t.AppendRow(table.Row{network.ChainID, network.Name, asset.Symbol, numRPCs, lastUsed.Format(time.RFC3339)})
 		}
 	}
 	t.SetColumnConfigs(
 		[]table.ColumnConfig{
 			{Number: 1, AutoMerge: true},
+			{Number: 2, AutoMerge: true},
 		},
 	)
 	t.Render()

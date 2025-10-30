@@ -54,6 +54,7 @@ func (o *Operator) complete(d prompt.Document) []prompt.Suggest {
 			{Text: "close", Description: "Close a channel and unlock funds"},
 			{Text: "resize", Description: "Resize a channel on a chain"},
 			{Text: "transfer", Description: "Transfer assets to someone else"},
+			{Text: "derive", Description: "Derive an Ethereum private key from a seed phrase"},
 			{Text: "exit", Description: "Exit the application"},
 		}
 	}
@@ -188,6 +189,8 @@ func (o *Operator) Execute(s string) {
 		o.handleWithdrawCustody(args)
 	case "transfer":
 		o.handleTransfer(args)
+	case "derive":
+		o.handleDerive(args)
 	case "exit":
 		o.exit()
 	default:
@@ -275,6 +278,7 @@ func (o *Operator) reloadConfig() {
 
 		o.config.Networks = append(o.config.Networks, NetworkConfig{
 			ChainID:            network.ChainID,
+			Name:               getChainName(network.ChainID),
 			CustodyAddress:     common.HexToAddress(network.CustodyAddress),
 			AdjudicatorAddress: common.HexToAddress(network.AdjudicatorAddress),
 			Assets:             chainAssets,

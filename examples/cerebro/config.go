@@ -40,6 +40,7 @@ func (c OperatorConfig) GetSymbolsOfEnabledAssets() []string {
 
 type NetworkConfig struct {
 	ChainID            uint32
+	Name               string
 	AdjudicatorAddress common.Address
 	CustodyAddress     common.Address
 	Assets             []ChainAssetConfig
@@ -83,4 +84,28 @@ type ChainAssetConfig struct {
 
 func (c ChainAssetConfig) IsEnabled() bool {
 	return c.ChannelID != ""
+}
+
+// getChainName returns a human-readable name for a chain ID
+func getChainName(chainID uint32) string {
+	chainNames := map[uint32]string{
+		1:       "Ethereum",
+		10:      "Optimism",
+		56:      "BSC",
+		137:     "Polygon",
+		250:     "Fantom",
+		747:     "Flow EVM",
+		8453:    "Base",
+		42161:   "Arbitrum One",
+		43114:   "Avalanche",
+		59144:   "Linea",
+		81457:   "Blast",
+		534352:  "Scroll",
+		1440000: "Rarichain",
+	}
+
+	if name, ok := chainNames[chainID]; ok {
+		return name
+	}
+	return "Unknown"
 }
